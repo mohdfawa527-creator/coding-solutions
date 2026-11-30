@@ -44,7 +44,7 @@ Explanation: 2 does not exist in nums so return -1
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
 **Memory:** 31.3 MB (beats 59.23%)  
-**Submitted:** 2026-11-30T08:18:35.497Z  
+**Submitted:** 2026-11-30T08:22:40.182Z  
 
 ```cpp
 class Solution {
@@ -54,19 +54,18 @@ public:
         int right = nums.size() - 1;
 
         while (left <= right) {
-            // Prevents potential integer overflow compared to (left + right) / 2
             int mid = left + (right - left) / 2;
 
             if (nums[mid] == target) {
-                return mid; // Target found
+                return mid;
             } else if (nums[mid] < target) {
-                left = mid + 1; // Search the right half
+                left = mid + 1;
             } else {
-                right = mid - 1; // Search the left half
+                right = mid - 1; 
             }
         }
 
-        return -1; // Target not found
+        return -1; 
         
     }
 };
